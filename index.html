@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Catcher</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(160deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.5rem 1rem 2rem;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .upload-section {
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .upload-btn {
+      display: block;
+      width: 100%;
+      padding: 1rem 1.25rem;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #eee;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .upload-btn:hover {
+      border-color: #4ade80;
+      background: rgba(74, 222, 128, 0.1);
+    }
+
+    .upload-note {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 0.75rem;
+      line-height: 1.45;
+    }
+
+    .upload-fallback {
+      margin-top: 1rem;
+      text-align: left;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .upload-fallback summary {
+      cursor: pointer;
+      margin-bottom: 0.5rem;
+    }
+
+    .upload-fallback label {
+      display: block;
+      padding: 0.75rem 1rem;
+      border: 2px dashed rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .upload-fallback label:hover {
+      border-color: #e94560;
+      background: rgba(233, 69, 96, 0.08);
+    }
+
+    #file-input {
+      display: none;
+    }
+
+    .status-message {
+      max-width: 400px;
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
+
+    .status-message.hidden {
+      display: none;
+    }
+
+    .status-message.info {
+      background: rgba(96, 165, 250, 0.15);
+      color: #93c5fd;
+    }
+
+    .status-message.error {
+      background: rgba(248, 113, 113, 0.15);
+      color: #fca5a5;
+    }
+
+    .status-message.success {
+      background: rgba(74, 222, 128, 0.12);
+      color: #86efac;
+    }
+
+    .app-section {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .app-section.hidden {
+      display: none;
+    }
+
+    #progress {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.85);
+      min-height: 1.25rem;
+    }
+
+    .card-stack {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      height: min(70vh, 520px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      position: absolute;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      background: #222;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      will-change: transform;
+    }
+
+    .card.dragging {
+      cursor: grabbing;
+      transition: none;
+    }
+
+    .card:not(.dragging) {
+      transition: transform 0.35s ease-out, opacity 0.35s ease-out;
+    }
+
+    .card.entering {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+
+    .card img {
+      display: block;
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      max-height: min(70vh, 520px);
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .stamp {
+      position: absolute;
+      top: 24px;
+      padding: 0.35rem 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      border: 3px solid;
+      border-radius: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s;
+    }
+
+    .stamp.keep {
+      left: 24px;
+      color: #4ade80;
+      border-color: #4ade80;
+      transform: rotate(-12deg);
+    }
+
+    .stamp.reject {
+      right: 24px;
+      color: #f87171;
+      border-color: #f87171;
+      transform: rotate(12deg);
+    }
+
+    .hints {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.55);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .done-message {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.9);
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .summary {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.45);
+      margin-top: 0.25rem;
+    }
+
+    /* Debug nav (next/previous) — optional, small */
+    .debug-nav {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+    }
+
+    .debug-nav button {
+      font-size: 0.75rem;
+      padding: 0.35rem 0.65rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.6);
+      cursor: pointer;
+    }
+
+    .debug-nav button:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .action-buttons.hidden {
+      display: none;
+    }
+
+    .action-buttons button {
+      padding: 0.6rem 1.25rem;
+      border: none;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .action-buttons button:active {
+      transform: scale(0.96);
+    }
+
+    #btn-reject {
+      background: #f87171;
+      color: #1a1a2e;
+    }
+
+    #btn-keep {
+      background: #4ade80;
+      color: #1a1a2e;
+    }
+  </style>
+</head>
+<body>
+  <h1>Image Catcher</h1>
+
+  <p id="status-message" class="status-message hidden" role="status"></p>
+
+  <section class="upload-section">
+    <button type="button" id="btn-pick-files" class="upload-btn">Choose images from your computer</button>
+    <p class="upload-note">
+      Use this button so rejected images are deleted from disk (Chrome or Edge).
+      The browser will ask for permission to modify the files you select.
+    </p>
+    <details class="upload-fallback">
+      <summary>Preview only — no file deletion</summary>
+      <label for="file-input">Choose images (standard upload)</label>
+      <input type="file" id="file-input" accept="image/*" multiple>
+    </details>
+  </section>
+
+  <section class="app-section hidden" id="app-section">
+    <p id="progress">Image 1 of 1</p>
+
+    <div class="card-stack" id="card-stack">
+      <div class="card" id="card">
+        <span class="stamp reject" id="stamp-reject">NOPE</span>
+        <span class="stamp keep" id="stamp-keep">KEEP</span>
+        <img id="card-image" src="" alt="Current image">
+      </div>
+    </div>
+
+    <p class="hints" id="hints">Swipe or press → to keep · ← to reject</p>
+    <p class="summary" id="summary"></p>
+
+    <div class="action-buttons hidden" id="action-buttons">
+      <button type="button" id="btn-reject">Reject</button>
+      <button type="button" id="btn-keep">Keep</button>
+    </div>
+
+    <div class="debug-nav hidden" id="debug-nav">
+      <button type="button" id="btn-prev">← Prev (debug)</button>
+      <button type="button" id="btn-next">Next (debug)</button>
+    </div>
+  </section>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

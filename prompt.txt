@@ -1,0 +1,60 @@
+You are building a Tinder-style Image Catcher web app using only HTML, 
+CSS, and vanilla JavaScript in a single index.html file. The app must allow a user to 
+upload multiple local images and then swipe through them one by one, 
+similar to Tinder, to either keep or reject each image.
+
+Follow these requirements strictly and build incrementally without overengineering.
+
+Core functionality
+User can upload multiple images from their computer using a file input.
+Images are stored in a JavaScript array.
+Only one image is shown at a time.
+The user can move through images using swipe gestures:
+Swipe right → Keep image
+Swipe left → Reject image
+Maintain two arrays:
+keptImages
+rejectedImages
+Track current image using currentIndex.
+Show progress text: "Image X of Y".
+
+UI requirements
+Center the image on the page.
+Display the image as a card with:
+max width of 400px
+rounded corners
+subtle shadow
+Add smooth transitions when changing images.
+Ensure the layout works on mobile and desktop.
+
+Interaction requirements
+Implement swipe gestures using:
+mouse drag (mousedown, mousemove, mouseup)
+touch events (touchstart, touchmove, touchend)
+Define a swipe threshold of ~100px:
+right swipe triggers Keep
+left swipe triggers Reject
+After a swipe action, move to the next image automatically.
+Prevent index out-of-bounds errors.
+
+Behavior rules
+Do NOT remove images from the original image array.
+Only increment currentIndex when moving forward.
+When reaching the end of images, display "No more images".
+Ensure keptImages and rejectedImages store references to original files or URLs.
+
+Build order (important)
+File upload + store images in array
+Display first image
+Add next/previous logic (for debugging only)
+Add Keep/Reject logic with buttons first
+Replace buttons with swipe gestures
+Add animation for swipe left/right
+Final polish and cleanup
+
+Constraints
+Use only vanilla JavaScript (no frameworks)
+Keep everything in a single index.html file
+Keep code simple and readable
+Avoid unnecessary abstractions
+Do not skip steps; implement incrementally

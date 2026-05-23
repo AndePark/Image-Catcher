@@ -1,0 +1,303 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B10000000000000000000001 /* ImageCatcherApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000001 /* ImageCatcherApp.swift */; };
+		B10000000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000002 /* ContentView.swift */; };
+		B10000000000000000000003 /* PhotoAssetItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000003 /* PhotoAssetItem.swift */; };
+		B10000000000000000000004 /* PhotoLibraryManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000004 /* PhotoLibraryManager.swift */; };
+		B10000000000000000000005 /* AlbumPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000005 /* AlbumPickerView.swift */; };
+		B10000000000000000000006 /* SwipeCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000006 /* SwipeCardView.swift */; };
+		B10000000000000000000007 /* SwipeSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000007 /* SwipeSessionView.swift */; };
+		B10000000000000000000008 /* RejectedReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000008 /* RejectedReviewView.swift */; };
+		B10000000000000000000009 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000009 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F10000000000000000000001 /* ImageCatcherApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCatcherApp.swift; sourceTree = "<group>"; };
+		F10000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		F10000000000000000000003 /* PhotoAssetItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoAssetItem.swift; sourceTree = "<group>"; };
+		F10000000000000000000004 /* PhotoLibraryManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibraryManager.swift; sourceTree = "<group>"; };
+		F10000000000000000000005 /* AlbumPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumPickerView.swift; sourceTree = "<group>"; };
+		F10000000000000000000006 /* SwipeCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwipeCardView.swift; sourceTree = "<group>"; };
+		F10000000000000000000007 /* SwipeSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwipeSessionView.swift; sourceTree = "<group>"; };
+		F10000000000000000000008 /* RejectedReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RejectedReviewView.swift; sourceTree = "<group>"; };
+		F10000000000000000000009 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F10000000000000000000010 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		P1000000000000000000000001 /* ImageCatcher.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ImageCatcher.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C1000000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		G1000000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				G1000000000000000000000002 /* ImageCatcher */,
+				G1000000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		G1000000000000000000000002 /* ImageCatcher */ = {
+			isa = PBXGroup;
+			children = (
+				F10000000000000000000001 /* ImageCatcherApp.swift */,
+				F10000000000000000000002 /* ContentView.swift */,
+				G1000000000000000000000004 /* Models */,
+				G1000000000000000000000005 /* Services */,
+				G1000000000000000000000006 /* Views */,
+				F10000000000000000000009 /* Assets.xcassets */,
+				F10000000000000000000010 /* Info.plist */,
+			);
+			path = ImageCatcher;
+			sourceTree = "<group>";
+		};
+		G1000000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				P1000000000000000000000001 /* ImageCatcher.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		G1000000000000000000000004 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				F10000000000000000000003 /* PhotoAssetItem.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		G1000000000000000000000005 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				F10000000000000000000004 /* PhotoLibraryManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		G1000000000000000000000006 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F10000000000000000000005 /* AlbumPickerView.swift */,
+				F10000000000000000000006 /* SwipeCardView.swift */,
+				F10000000000000000000007 /* SwipeSessionView.swift */,
+				F10000000000000000000008 /* RejectedReviewView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		T1000000000000000000000001 /* ImageCatcher */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = X1000000000000000000000003 /* Build configuration list for PBXNativeTarget "ImageCatcher" */;
+			buildPhases = (
+				C1000000000000000000000001 /* Sources */,
+				C1000000000000000000000002 /* Frameworks */,
+				C1000000000000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ImageCatcher;
+			productName = ImageCatcher;
+			productReference = P1000000000000000000000001 /* ImageCatcher.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		PR100000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					T1000000000000000000000001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = X1000000000000000000000001 /* Build configuration list for PBXProject "ImageCatcher" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = G1000000000000000000000001;
+			productRefGroup = G1000000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				T1000000000000000000000001 /* ImageCatcher */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C1000000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000009 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C1000000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000001 /* ImageCatcherApp.swift in Sources */,
+				B10000000000000000000002 /* ContentView.swift in Sources */,
+				B10000000000000000000003 /* PhotoAssetItem.swift in Sources */,
+				B10000000000000000000004 /* PhotoLibraryManager.swift in Sources */,
+				B10000000000000000000005 /* AlbumPickerView.swift in Sources */,
+				B10000000000000000000006 /* SwipeCardView.swift in Sources */,
+				B10000000000000000000007 /* SwipeSessionView.swift in Sources */,
+				B10000000000000000000008 /* RejectedReviewView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		D1000000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		D1000000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		D1000000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ImageCatcher/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.imagecatcher.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D1000000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ImageCatcher/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.imagecatcher.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		X1000000000000000000000001 /* Build configuration list for PBXProject "ImageCatcher" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D1000000000000000000000001 /* Debug */,
+				D1000000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		X1000000000000000000000003 /* Build configuration list for PBXNativeTarget "ImageCatcher" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D1000000000000000000000003 /* Debug */,
+				D1000000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = PR100000000000000000000001 /* Project object */;
+}
